@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>JUKAIN FF Gaming Room</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene background="color: #0f0f0f">
+
+  <!-- ================= ASSETS ================= -->
+  <a-assets>
+    <a-asset-item id="pcModel" src="gaming_pc_amazing_3.glb"></a-asset-item>
+    <audio id="bgMusic" src="gaming.mp3"></audio>
+  </a-assets>
+
+  <!-- ================= CINEMATIC CAMERA ================= -->
+    <!-- ================= TOP VIEW CAMERA ================= -->
+  <a-entity id="cameraRig"
+            position="0 8 0"
+            rotation="-50 0 0">
+
+      <a-camera wasd-controls look-controls>
+        <a-cursor color="#00ffff"></a-cursor>
+      </a-camera>
+  </a-entity>
+
+  <!-- ================= LIGHTING ================= -->
+  <a-entity light="type: ambient; intensity: 0.7"></a-entity>
+
+  <a-entity light="type: directional; intensity: 1"
+            position="2 4 2"></a-entity>
+
+  <!-- RGB Neon Light -->
+  <a-entity light="type: point; intensity: 2; color: #00ffff"
+            position="0 3 0"
+            animation="property: light.color;
+                       dir: alternate;
+                       dur: 2000;
+                       loop: true;
+                       to: #ff00ff">
+  </a-entity>
+
+
+ 
+
+  <!-- ================= 3D MODEL ================= -->
+  <a-entity id="gamingPC"
+            gltf-model="#pcModel"
+            position="0 0 -2"
+            scale="1.5 1.5 1.5"
+            rotation="0 180 0">
+  </a-entity>
+
+  <!-- ================= INFO PANEL ================= -->
+  <a-plane id="infoPanel"
+           position="0 2.5 -3"
+           width="4"
+           height="2"
+           color="#000"
+           opacity="0.7"
+           visible="false">
+  </a-plane>
+
+  <a-text id="infoText"
+          value=" "
+          position="0 2.5 -2.9"
+          align="center"
+          color="#00ffff"
+          width="4">
+  </a-text>
+
+  <!-- ================= BACKGROUND MUSIC ================= -->
+  <a-entity sound="src: #bgMusic; autoplay: true; loop: true; volume: 0.5">
+  </a-entity>
+
+  <!-- ================= INTERACTION SCRIPT ================= -->
+  <script>
+    const pc = document.querySelector('#gamingPC');
+    const panel = document.querySelector('#infoPanel');
+    const text = document.querySelector('#infoText');
+
+    pc.addEventListener('click', function () {
+
+      panel.setAttribute('visible', true);
+
+      text.setAttribute('value',
+        '🔥 RGB Gaming PC\n' +
+        'Intel i7 Processor\n' +
+        'RTX Graphics Card\n' +
+        '16GB RAM\n' +
+        '1TB SSD\n' +
+        'Price: ₹89,999'
+      );
+
+      pc.setAttribute('animation',
+        'property: rotation; to: 0 540 0; dur: 4000; easing: easeInOutQuad'
+      );
+
+    });
+
+    // Subtle camera floating effect
+    const cam = document.querySelector('#cameraRig');
+
+    setInterval(() => {
+      cam.object3D.position.x += (Math.random() - 0.5) * 0.01;
+      cam.object3D.position.y += (Math.random() - 0.5) * 0.01;
+    }, 100);
+  </script>
+
+</a-scene>
+</body>
+</html>
